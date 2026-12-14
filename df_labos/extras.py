@@ -95,7 +95,7 @@ def tirar_linea(fname: str,
 
 def get_R_sq(f, xdata, ydata, params):
   
-  xdata, ydata = np.array(xdata, ydata)
+  xdata, ydata = np.asarray(xdata), np.asarray(ydata)
   
   residuals = ydata - f(xdata, *params)
   ss_res = np.sum(residuals**2)

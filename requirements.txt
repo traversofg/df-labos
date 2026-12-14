@@ -1,0 +1,6 @@
+numpy
+pandas
+matplotlib
+sympy
+pyvisa
+opencv-python
