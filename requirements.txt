@@ -4,3 +4,4 @@ matplotlib
 sympy
 pyvisa
 opencv-python
+pytest

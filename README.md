@@ -55,6 +55,14 @@ pip install -r requirements.txt
 
 Además hace falta un backend VISA: [NI-VISA](https://www.ni.com/visa/) o `pyvisa-py`.
 
+## Tests
+
+Los barridos tienen tests con instrumentos simulados (`tests/conftest.py`): un generador Siglent y un osciloscopio Tektronix falsos que comparten un filtro RC pasabajos, así se verifica tanto la secuencia de comandos SCPI como la ganancia medida. No hace falta hardware ni backend VISA.
+
+```bash
+pytest tests
+```
+
 ## Estado
 
 Proyecto personal en desarrollo. Los comandos SCPI están probados con los instrumentos del laboratorio de la FCEN; otros modelos pueden usar comandos distintos. Los barridos se probaron con instrumentos simulados; falta correrlos de punta a punta en el laboratorio.
