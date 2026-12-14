@@ -21,7 +21,10 @@ def _generar_valores(start: float, end: float, step: float,
         raise ValueError(f'Error: step = {step} tiene que ser positivo')
 
     if range_type == 'step':
-        return np.arange(start, end + step, step)
+        valores = np.arange(start, end + step, step)
+        # Si step no divide el rango exacto, arange se pasa de end. La tolerancia
+        # conserva end cuando el error de punto flotante lo deja apenas por encima.
+        return valores[valores <= end + step * 1e-9]
     if range_type == 'num':
         return np.linspace(start, end, int(step))
     raise KeyError(
